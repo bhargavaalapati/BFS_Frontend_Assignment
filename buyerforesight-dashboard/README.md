@@ -1,39 +1,122 @@
-# BuyerForeSight User Directory Dashboard
+# ⚡ React + TypeScript + Vite
 
-A production-ready React application built for the Frontend Engineer Assessment. This dashboard fetches, displays, sorts, and filters user data using modern React patterns, strict TypeScript, and a highly optimized rendering strategy.
+This project is powered by **Vite**, **React**, and **TypeScript**, providing a fast and modern development experience with built-in support for HMR (Hot Module Replacement) and linting.
 
-## 🚀 Live Demo
+---
 
-[Insert Vercel/Netlify Deployment Link Here]
+## 🚀 Available React Plugins
 
-## 🛠️ Tech Stack & Architecture
+Vite supports two official plugins for React:
 
-- **Core Framework:** React 18 + Vite (for lightning-fast HMR and optimized builds)
-- **Language:** TypeScript (Strict Mode enabled for bulletproof type safety)
-- **Routing:** React Router DOM (with Lazy Loading for code splitting)
-- **Data Fetching & Caching:** TanStack React Query v5
-- **Styling:** Emotion (CSS-in-JS for scoped, maintainable styles)
-- **Security:** DOMPurify (to sanitize search inputs against XSS)
+### 🔹 `@vitejs/plugin-react`
 
-## 💡 Advanced Implementations & Why I Chose Them
+- Uses **Oxc** for fast transformations
+- Ideal for most standard React applications
 
-1. **Memoized Client-Side Engine:** The sorting and filtering logic is extracted into a custom `useSortAndFilter` hook. It uses `useMemo` to ensure the expensive array recalculations only happen when the search term or sort config actually changes, preventing unnecessary re-renders.
-2. **Resilient Data Layer:** Instead of relying on raw `useEffect` fetches, I implemented TanStack React Query. This gives us automatic caching (set to 5 minutes), background refetching, and simplified loading/error state management.
-3. **Strict Type Safety:** Fully mapped interfaces for the API response (`User`, `Company`, `Address`) ensure the IDE catches property errors before runtime.
-4. **Custom Global Error Boundary:** If a component deeply nested in the tree throws an error, the custom Class-based Error Boundary catches it and displays a user-friendly fallback UI instead of "white-screening" the entire application.
+### 🔹 `@vitejs/plugin-react-swc`
 
-## ✅ Production Readiness Checklist Handled
+- Uses **SWC** for ultra-fast compilation
+- Recommended for performance-focused setups
 
-- **[x] Input Validation & Sanitization:** Implemented `DOMPurify` on the client-side search input to prevent injection attacks.
-- **[x] Error Handling (Frontend):** Global `ErrorBoundary` implemented. No raw stack traces are ever exposed to the user.
-- **[x] Performance Optimization:** Implemented `Suspense` and `lazy()` for route-based code splitting. The initial JS bundle only loads the Dashboard, deferring the Detail and 404 pages until needed.
-- **[x] Graceful Degradation:** A dedicated `404 Not Found` page catches invalid route parameters.
+---
 
-_(Note: Features like DB Indexing, Backend Rate Limiting, and strict CORS were omitted as the prompt utilizes a public mock API, but the frontend architecture is designed to seamlessly integrate with secure JWT-based backend systems)._
+## ⚙️ React Compiler
 
-## 🏃‍♂️ Running Locally
+The **React Compiler** is not enabled by default due to its impact on development and build performance.
 
-1. Clone the repository.
-2. Ensure you are using Node >= 18.
-3. Install dependencies: `npm install`
-4. Start the development server: `npm run dev`
+👉 To enable it, refer to the official documentation:
+https://react.dev/learn/react-compiler/installation
+
+---
+
+## 🧹 ESLint Configuration (Advanced Setup)
+
+For production-grade applications, it's recommended to enable **type-aware linting**.
+
+### ✅ Update your ESLint config:
+
+```js
+export default defineConfig([
+  globalIgnores(["dist"]),
+  {
+    files: ["**/*.{ts,tsx}"],
+    extends: [
+      // Replace basic rules with type-aware rules
+      tseslint.configs.recommendedTypeChecked,
+
+      // Optional: stricter rules
+      tseslint.configs.strictTypeChecked,
+
+      // Optional: stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+  },
+]);
+```
+
+---
+
+## ⚛️ React-Specific Lint Rules
+
+Enhance your linting by adding React-focused plugins:
+
+### 📦 Install plugins
+
+```bash
+npm install eslint-plugin-react-x eslint-plugin-react-dom
+```
+
+---
+
+### 🔧 Configure ESLint
+
+```js
+// eslint.config.js
+import reactX from "eslint-plugin-react-x";
+import reactDom from "eslint-plugin-react-dom";
+
+export default defineConfig([
+  globalIgnores(["dist"]),
+  {
+    files: ["**/*.{ts,tsx}"],
+    extends: [
+      // React best practices
+      reactX.configs["recommended-typescript"],
+
+      // React DOM rules
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+  },
+]);
+```
+
+---
+
+## 📌 Summary
+
+- ⚡ Fast development with Vite
+- 🔁 Instant updates using HMR
+- 🧠 Strong type safety with TypeScript
+- 🧹 Scalable linting with ESLint + React plugins
+
+---
+
+## 🛠️ Recommended Workflow
+
+- Use `plugin-react-swc` for better performance
+- Enable type-aware ESLint rules for production apps
+- Keep your config minimal but scalable
+
+---
